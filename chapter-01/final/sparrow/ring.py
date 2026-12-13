@@ -9,7 +9,7 @@ FLIGHT_TICKS = 3
 
 
 def target_cell(position, speed):
-    return (position + FLIGHT_TICKS * speed) % CELLS
+    return (position + (FLIGHT_TICKS * speed)) % CELLS
 
 
 @dataclass
