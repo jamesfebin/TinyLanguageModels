@@ -1,0 +1,9 @@
+Ship sprites from the "Void" asset packs by Foozle (https://foozle.io),
+commissioned from Baldur (https://twitter.com/the__baldur).
+
+  Void - Main Ship:     https://foozlecc.itch.io/void-main-ship
+  Void - Fleet Pack 2:  https://foozlecc.itch.io/void-fleet-pack-2
+
+License: Creative Commons Zero (CC0 1.0)
+http://creativecommons.org/publicdomain/zero/1.0/
+Free to use and modify for all projects, including commercial. Attribution not required.
