@@ -22,7 +22,6 @@ class Drills:
     drill_targets: torch.Tensor
     combat_inputs: torch.Tensor
     combat_targets: torch.Tensor
-    combat_situations: torch.Tensor
     vocab_size: int
     symbols: list
 
@@ -48,7 +47,6 @@ def make_drills(drill_fraction=0.7, shared_symbols=False, device="cpu"):
         drill_targets=targets[drill].to(device),
         combat_inputs=inputs[combat].to(device),
         combat_targets=targets[combat].to(device),
-        combat_situations=torch.stack([positions, speeds], dim=1)[combat],
         vocab_size=len(symbols),
         symbols=symbols,
     )

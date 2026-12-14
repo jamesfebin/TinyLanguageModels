@@ -38,7 +38,8 @@ FONTS = Path(__file__).parent / "fonts"  # Space Mono (OFL), the font of the boo
 
 def save_history(run_dir, history, drills):
     """Store the training log plus the battle enemies, so the video needs no model."""
-    battle = dict(situations=drills.combat_situations[:ENEMIES].tolist(),
+    situations = drills.combat_inputs[:ENEMIES, :2] % CELLS  # ids back to (position, speed): speed ids start at 31
+    battle = dict(situations=situations.tolist(),
                   targets=drills.combat_targets[:ENEMIES].tolist())
     (Path(run_dir) / "history.json").write_text(json.dumps(dict(history=history, battle=battle)))
 
