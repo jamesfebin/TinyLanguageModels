@@ -26,15 +26,14 @@ class Drills:
     symbols: list
 
 
-def make_drills(drill_fraction=0.7, shared_symbols=False, device="cpu"):
+def make_drills(drill_fraction=0.7, device="cpu"):
     positions = torch.arange(CELLS).repeat_interleave(CELLS)
     speeds = torch.arange(CELLS).repeat(CELLS)
     targets = target_cell(positions, speeds)
 
-    speed_names = SPOTS if shared_symbols else SPEEDS
-    log = [[SPOTS[p], speed_names[s], "#"] for p, s in zip(positions.tolist(), speeds.tolist())]
+    log = [[SPOTS[p], SPEEDS[s], "#"] for p, s in zip(positions.tolist(), speeds.tolist())]
 
-    symbols = SPOTS + ([] if shared_symbols else SPEEDS) + ["#"]
+    symbols = SPOTS + SPEEDS + ["#"]
     vocab = {name: i for i, name in enumerate(symbols)}
     inputs = torch.tensor([[vocab[name] for name in row] for row in log])
 

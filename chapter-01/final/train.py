@@ -3,7 +3,6 @@
     python train.py                      # 70% drills
     python train.py --drills 0.4         # too few drills
     python train.py --weight-decay 0     # no weight decay
-    python train.py --shared-symbols     # one symbol set for position and speed
 """
 
 import argparse
@@ -23,9 +22,9 @@ def hit_rate(model, inputs, targets):
     return (aims == targets).float().mean().item(), aims
 
 
-def train(name, drill_fraction=0.7, weight_decay=1.0, shared_symbols=False, steps=20_000, seed=0):
+def train(name, drill_fraction=0.7, weight_decay=1.0, steps=20_000, seed=0):
     device = "cuda" if torch.cuda.is_available() else "cpu"
-    drills = make_drills(drill_fraction, shared_symbols, device)
+    drills = make_drills(drill_fraction, device)
 
     torch.manual_seed(seed)
     model = TargetingComputer(drills.vocab_size).to(device)
@@ -64,11 +63,10 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--drills", type=float, default=0.7)
     parser.add_argument("--weight-decay", type=float, default=1.0)
-    parser.add_argument("--shared-symbols", action="store_true")
     parser.add_argument("--steps", type=int, default=20_000)
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--name", default="main")
     args = parser.parse_args()
 
-    train(args.name, args.drills, args.weight_decay, args.shared_symbols, args.steps, args.seed)
+    train(args.name, args.drills, args.weight_decay, args.steps, args.seed)
     battle.save_pictures(f"runs/{args.name}")
